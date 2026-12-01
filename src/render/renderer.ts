@@ -13,6 +13,7 @@ import bellVert from "./shaders/bell.vert.glsl?raw";
 import bellFrag from "./shaders/bell.frag.glsl?raw";
 import noiseGlsl from "./shaders/noise.glsl?raw";
 import { setupBloomComposer, type ComposerLike } from "./postfx";
+import { circadianTint } from "./circadian";
 
 const BELL_RADIUS = 1;
 
@@ -424,6 +425,13 @@ export async function createRenderer(canvas: HTMLCanvasElement, host: HTMLElemen
     const audioPulse = store.bands.level;
     bellMat.uniforms.uPulse!.value = (breathPhase + audioPulse * 0.4 + (store.mood === "startled" ? 0.3 : 0)) % 1;
     bellMat.uniforms.uRoomLight!.value = store.roomLuminance;
+    // circadian tint follows visitor local clock
+    const nowDate = new Date();
+    const circ = circadianTint(nowDate.getHours() + nowDate.getMinutes() / 60);
+    const emissive = palette.emissive.clone();
+    emissive.lerp(new THREE.Color(circ.warmth > 0.5 ? "#ffb454" : "#8a5cf6"), 0.18 * circ.warmth + 0.1 * (1 - circ.warmth));
+    emissive.multiplyScalar(circ.intensity);
+    bellMat.uniforms.uEmissive!.value.copy(emissive);
 
     // ---- tentacles verlet ----
     const reachTarget = pointer.active ? { x: pointerWorld.x, y: pointerWorld.y, z: pointerWorld.z } : null;
