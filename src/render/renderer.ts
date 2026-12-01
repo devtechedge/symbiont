@@ -12,6 +12,7 @@ import type { Biome, Genome, Quality } from "../types";
 import bellVert from "./shaders/bell.vert.glsl?raw";
 import bellFrag from "./shaders/bell.frag.glsl?raw";
 import noiseGlsl from "./shaders/noise.glsl?raw";
+import { setupBloomComposer, type ComposerLike } from "./postfx";
 
 const BELL_RADIUS = 1;
 
@@ -19,12 +20,6 @@ export interface RendererHandle {
   dispose: () => void;
   snapshotPng: () => string;
   setPaused: (p: boolean) => void;
-}
-
-interface ComposerLike {
-  render: () => void;
-  setSize: (w: number, h: number) => void;
-  dispose?: () => void;
 }
 
 export async function createRenderer(canvas: HTMLCanvasElement, host: HTMLElement): Promise<RendererHandle> {
@@ -162,21 +157,17 @@ export async function createRenderer(canvas: HTMLCanvasElement, host: HTMLElemen
   async function setupComposer(): Promise<void> {
     if (!QUALITY[quality].bloom) {
       composer = null;
+      bloomPass = null;
       return;
     }
-    try {
-      const { EffectComposer } = await import("three/addons/postprocessing/EffectComposer.js");
-      const { RenderPass } = await import("three/addons/postprocessing/RenderPass.js");
-      const { UnrealBloomPass } = await import("three/addons/postprocessing/UnrealBloomPass.js");
-      const comp = new EffectComposer(renderer);
-      comp.addPass(new RenderPass(scene, camera));
-      const bloom = new UnrealBloomPass(new THREE.Vector2(host.clientWidth, host.clientHeight), QUALITY[quality].bloomStrength, 0.5, 0.2);
-      comp.addPass(bloom);
-      bloomPass = bloom;
-      composer = comp;
+    const result = await setupBloomComposer(renderer, scene, camera, host.clientWidth, host.clientHeight, QUALITY[quality].bloomStrength);
+    if (result) {
+      composer = result.composer;
+      bloomPass = result.bloom;
       resize();
-    } catch {
-      composer = null; // postprocessing lazy-loaded; fall back to plain render
+    } else {
+      composer = null;
+      bloomPass = null;
     }
   }
   void setupComposer();
