@@ -30,7 +30,7 @@ export default tseslint.config(
     languageOptions: { globals: { ...globals.node } },
   },
   {
-    files: ["*.js", "*.config.js"],
+    files: ["*.js", "*.mjs", "*.config.js", "scripts/**/*.mjs"],
     languageOptions: { globals: { ...globals.node } },
   },
 );
