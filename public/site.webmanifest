@@ -1,0 +1,10 @@
+{
+  "name": "SYMBIONT",
+  "short_name": "SYMBIONT",
+  "description": "Browser-native living bioluminescent deep-sea organism. 100% client-side, privacy-absolute.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#060912",
+  "theme_color": "#060912",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

@@ -31,6 +31,7 @@ export interface SymbiontState extends Runtime {
   devOverlay: boolean;
   audioArmed: boolean;
   welcomeBack: boolean;
+  theme: "dark" | "light";
   // actions
   setMood: (m: Mood) => void;
   setVitals: (v: Vitals) => void;
@@ -59,6 +60,7 @@ export interface SymbiontState extends Runtime {
   toggleDevOverlay: () => void;
   setAudioArmed: (a: boolean) => void;
   setWelcomeBack: (w: boolean) => void;
+  setTheme: (t: "dark" | "light") => void;
 }
 
 const persisted = loadPersisted();
@@ -93,6 +95,7 @@ export const useStore = create<SymbiontState>((set, get) => ({
   calm: prefersReduced ?? false,
   devOverlay: false,
   welcomeBack: (persisted.visits ?? 0) > 0,
+  theme: "dark",
   // actions
   setMood: (m) => set({ mood: m }),
   setVitals: (v) => set({ vitals: v }),
@@ -152,6 +155,7 @@ export const useStore = create<SymbiontState>((set, get) => ({
   toggleDevOverlay: () => set((s) => ({ devOverlay: !s.devOverlay })),
   setAudioArmed: (a) => set({ audioArmed: a }),
   setWelcomeBack: (w) => set({ welcomeBack: w }),
+  setTheme: (t) => set({ theme: t }),
 }));
 
 export function defaultGenomeReset(): Genome {

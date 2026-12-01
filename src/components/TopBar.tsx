@@ -4,6 +4,8 @@ import { audio } from "../audio/engine";
 export default function TopBar() {
   const muted = useStore((s) => s.muted);
   const name = useStore((s) => s.genome.name);
+  const theme = useStore((s) => s.theme);
+  const setTheme = useStore((s) => s.setTheme);
 
   return (
     <header className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-center justify-between gap-3 p-3 sm:p-4">
@@ -13,6 +15,15 @@ export default function TopBar() {
         <span className="hidden text-xs text-cool-dim sm:inline">{name}</span>
       </div>
       <div className="pointer-events-auto flex items-center gap-2">
+        <button
+          type="button"
+          onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+          aria-pressed={theme === "light"}
+          aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+          className="rounded-full border border-violet-dim/50 bg-abyss-1/80 px-3 py-1.5 text-xs font-medium text-warm"
+        >
+          {theme === "dark" ? "Light" : "Dark"}
+        </button>
         <button
           type="button"
           onClick={() => {

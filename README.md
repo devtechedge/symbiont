@@ -4,7 +4,7 @@
 
 A browser-native living bioluminescent deep-sea organism. It breathes, sees, hears, and feels. 100% client-side. Privacy-absolute. No frame, sample, or event ever leaves your device. No backend. No ML. No assets.
 
-Live demo: https://symbiont-adm4ups4c-devtechedge1.vercel.app
+Live demo: https://symbiont-nu.vercel.app
 
 ## What it is
 

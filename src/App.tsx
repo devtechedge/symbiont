@@ -14,7 +14,13 @@ export default function App() {
   const onboardingDone = useStore((s) => s.onboardingDone);
   const devOverlay = useStore((s) => s.devOverlay);
   const welcomeBack = useStore((s) => s.welcomeBack);
+  const theme = useStore((s) => s.theme);
   const name = useStore((s) => s.genome.name);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+  }, [theme]);
 
   useEffect(() => {
     // persistence + visit tracking

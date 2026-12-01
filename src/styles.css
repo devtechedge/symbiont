@@ -96,6 +96,22 @@
   }
 }
 
+html[data-theme="light"] {
+  color-scheme: light;
+  --color-abyss-0: #f5efe6;
+  --color-abyss-1: #ece4d6;
+  --color-abyss-2: #e2d8c6;
+  --color-abyss-3: #d8cfbf;
+  --color-abyss-4: #cbbfa8;
+  --color-warm: #0a1020;
+  --color-warm-dim: #14204a;
+  --color-cool: #14204a;
+  --color-cool-dim: #3a4566;
+  --color-scrim: rgba(245, 239, 230, 0.72);
+  --color-scrim-soft: rgba(226, 216, 198, 0.55);
+}
+html[data-theme="light"] body { background: linear-gradient(180deg, #ece4d6, #e2d8c6 55%, #d8cfbf); }
+
 /* film grain overlay, photosensitivity safe (static, low opacity) */
 .grain::after {
   content: "";

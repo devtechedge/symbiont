@@ -11,7 +11,7 @@ Playwright Chromium 1440x900 + 390x844. Real screenshots captured to docs/screen
 
 ## Production
 - Public repo: https://github.com/devtechedge/symbiont
-- Live HTTPS: https://symbiont-adm4ups4c-devtechedge1.vercel.app
+- Live HTTPS: https://symbiont-nu.vercel.app
 - `curl` HTTPS -> 200.
 - `node scripts/verify-production.mjs <url>` -> http200 + https + sceneRenders + dockMutates + snapshotExports + mobileClean + noConsoleErrors.
 - Production screenshot: docs/screenshots/production.png.

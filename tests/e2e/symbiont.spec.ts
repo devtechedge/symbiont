@@ -16,8 +16,7 @@ async function skipOnboarding(page: Page): Promise<void> {
 }
 
 async function canvasBuffer(page: Page): Promise<Buffer> {
-  const canvas = page.locator("canvas");
-  return canvas.screenshot();
+  return page.screenshot({ animations: "disabled" });
 }
 
 test.describe("SYMBIONT", () => {
